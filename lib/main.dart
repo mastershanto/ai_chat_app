@@ -1,28 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:ai_chat_app/providers/chat_provider.dart';
-import 'package:ai_chat_app/screens/chat_screen.dart';
-import 'package:ai_chat_app/theme/app_theme.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'core/presentation/app.dart';
+import 'core/presentation/dependency_injection/dependency_injection.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  // Configure dependency injection
+  await setupDependencyInjection();
 
-  @override
-  Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => ChatProvider(),
-      child: MaterialApp(
-        title: 'AI Chat App',
-        theme: AppTheme.lightTheme,
-        darkTheme: AppTheme.darkTheme,
-        themeMode: ThemeMode.system,
-        home: const ChatScreen(),
-        debugShowCheckedModeBanner: false,
-      ),
-    );
-  }
+  runApp(
+    const ProviderScope(
+      child: AIChatApp(),
+    ),
+  );
 }

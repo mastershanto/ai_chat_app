@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ai_chat_app/main.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ai_chat_app/core/presentation/app.dart';
+import 'package:ai_chat_app/core/presentation/dependency_injection/dependency_injection.dart';
 
 void main() {
+  setUp(() async {
+    await setupDependencyInjection();
+  });
+
   testWidgets('Chat app smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const ProviderScope(
+      child: AIChatApp(),
+    ));
 
     // Verify that the app starts with the chat screen
     expect(find.text('AI Chat Assistant'), findsOneWidget);
@@ -18,7 +26,9 @@ void main() {
   });
 
   testWidgets('Message input test', (WidgetTester tester) async {
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const ProviderScope(
+      child: AIChatApp(),
+    ));
 
     // Find the text input field
     final textField = find.byType(TextField);

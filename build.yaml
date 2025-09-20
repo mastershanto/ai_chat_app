@@ -1,0 +1,26 @@
+targets:
+  $default:
+    builders:
+      freezed:
+        enabled: true
+        generate_for:
+          - lib/core/domain/entities/**
+          - lib/core/domain/failures/**
+      json_serializable:
+        enabled: true
+        generate_for:
+          - lib/core/data/models/**
+      drift_dev:
+        enabled: false
+      injectable_generator:
+        enabled: true
+        generate_for:
+          - lib/**
+      riverpod_generator:
+        enabled: true
+        generate_for:
+          - lib/**
+      retrofit_generator:
+        enabled: true
+        generate_for:
+          - lib/core/data/datasources/remote/**

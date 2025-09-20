@@ -1,5 +1,5 @@
 name: ai_chat_app
-description: A modern AI chat application built with Flutter.
+description: Enterprise-grade AI chat application with clean architecture
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -9,17 +9,51 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+
+  # State Management
+  flutter_riverpod: ^2.4.9
+
+  # Reactive Programming
+  rxdart: ^0.27.7
+
+  # Networking
+  dio: ^5.4.0
   http: ^1.1.0
-  provider: ^6.0.5
+
+  # Local Storage
   shared_preferences: ^2.2.2
-  cupertino_icons: ^1.0.2
+  path_provider: ^2.1.2
+
+  # Dependency Injection
+  get_it: ^7.6.7
+
+  # Functional Programming
+  dartz: ^0.10.1
+
+  # Logging
+  logger: ^2.0.2
+
+  # Utils
+  equatable: ^2.0.5
+  uuid: ^4.3.3
   intl: ^0.18.1
+
+  # UI
   flutter_markdown: ^0.6.18
+  cached_network_image: ^3.3.1
+
+  # Icons
+  cupertino_icons: ^1.0.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  
+  # Linting
   flutter_lints: ^3.0.0
+
+  # Testing
+  mockito: ^5.4.4
 
 flutter:
   uses-material-design: true
