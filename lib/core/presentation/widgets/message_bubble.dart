@@ -54,11 +54,11 @@ class MessageBubble extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: isUser
                         ? theme.colorScheme.primary
-                        : theme.colorScheme.surfaceVariant,
+                        : theme.colorScheme.surfaceContainerHighest,
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 5,
                         offset: const Offset(0, 2),
                       ),
@@ -84,7 +84,7 @@ class MessageBubble extends StatelessWidget {
                           color: (isUser
                                   ? theme.colorScheme.onPrimary
                                   : theme.colorScheme.onSurfaceVariant)
-                              .withOpacity(0.7),
+                              .withValues(alpha: 0.7),
                           fontSize: 12,
                         ),
                       ),

@@ -102,7 +102,10 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
                 height: 4,
                 margin: const EdgeInsets.only(bottom: 20),
                 decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.outline.withOpacity(0.3),
+                  color: Theme.of(context)
+                      .colorScheme
+                      .outline
+                      .withValues(alpha: 0.3),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -149,7 +152,7 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
                               : Theme.of(context)
                                   .colorScheme
                                   .outline
-                                  .withOpacity(0.3),
+                                  .withValues(alpha: 0.3),
                           child: Icon(
                             Icons.chat,
                             size: 20,

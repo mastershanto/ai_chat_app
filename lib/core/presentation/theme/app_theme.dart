@@ -19,8 +19,7 @@ class AppTheme {
       colorScheme: const ColorScheme.light(
         primary: primaryColor,
         secondary: secondaryColor,
-        background: backgroundColor,
-        surface: surfaceColor,
+        surface: backgroundColor,
         error: errorColor,
       ),
       appBarTheme: const AppBarTheme(
@@ -59,8 +58,7 @@ class AppTheme {
       colorScheme: const ColorScheme.dark(
         primary: primaryColor,
         secondary: secondaryColor,
-        background: darkBackgroundColor,
-        surface: darkSurfaceColor,
+        surface: darkBackgroundColor,
         onSurface: darkOnSurface,
         error: errorColor,
       ),

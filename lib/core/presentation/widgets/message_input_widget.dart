@@ -22,7 +22,7 @@ class MessageInputWidget extends StatelessWidget {
         color: theme.colorScheme.surface,
         border: Border(
           top: BorderSide(
-            color: theme.colorScheme.outline.withOpacity(0.2),
+            color: theme.colorScheme.outline.withValues(alpha: 0.2),
             width: 1,
           ),
         ),
@@ -35,7 +35,7 @@ class MessageInputWidget extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(24),
                   border: Border.all(
-                    color: theme.colorScheme.outline.withOpacity(0.3),
+                    color: theme.colorScheme.outline.withValues(alpha: 0.3),
                   ),
                 ),
                 child: TextField(
@@ -91,9 +91,9 @@ class MessageInputWidget extends StatelessWidget {
                     height: 48,
                     decoration: BoxDecoration(
                       color: isLoading
-                          ? theme.colorScheme.outline.withOpacity(0.3)
+                          ? theme.colorScheme.outline.withValues(alpha: 0.3)
                           : (controller.text.trim().isEmpty
-                              ? theme.colorScheme.outline.withOpacity(0.3)
+                              ? theme.colorScheme.outline.withValues(alpha: 0.3)
                               : theme.colorScheme.primary),
                       borderRadius: BorderRadius.circular(24),
                     ),

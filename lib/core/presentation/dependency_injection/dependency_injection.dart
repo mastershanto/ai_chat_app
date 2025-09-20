@@ -27,7 +27,7 @@ Future<void> setupDependencyInjection() async {
           lineLength: 120,
           colors: true,
           printEmojis: true,
-          printTime: false,
+          dateTimeFormat: DateTimeFormat.none,
         ),
       ));
 
