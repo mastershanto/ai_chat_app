@@ -1,48 +1,38 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
-import 'package:injectable/injectable.dart';
 import 'package:logger/logger.dart';
-import 'core/data/datasources/remote/network_service.dart';
-
-import 'injection.config.dart';
 
 final getIt = GetIt.instance;
 
-@InjectableInit(
-  initializerName: 'init',
-  preferRelativeImports: true,
-  asExtension: true,
-)
-void configureDependencies() => getIt.init();
+void configureDependencies() {
+  // Register logger
+  getIt.registerSingleton<Logger>(
+    Logger(
+      printer: PrettyPrinter(
+        methodCount: 2,
+        errorMethodCount: 8,
+        lineLength: 120,
+        colors: true,
+        printEmojis: true,
+        dateTimeFormat: DateTimeFormat.none,
+      ),
+    ),
+  );
 
-@module
-abstract class RegisterModule {
-  @singleton
-  Logger get logger => Logger(
-        printer: PrettyPrinter(
-          methodCount: 2,
-          errorMethodCount: 8,
-          lineLength: 120,
-          colors: true,
-          printEmojis: true,
-          printTime: true,
-        ),
-      );
+  // Register Dio
+  getIt.registerSingleton<Dio>(Dio());
 
-  @singleton
-  AppDatabase get appDatabase => AppDatabase();
+  // Register API configuration
+  getIt.registerSingleton<String>(
+    const String.fromEnvironment(
+      'OPENAI_API_KEY',
+      defaultValue: 'your-api-key-here',
+    ),
+    instanceName: 'openaiApiKey',
+  );
 
-  @singleton
-  Dio get dio => Dio();
-
-  @Named('openaiApiKey')
-  @singleton
-  String get openaiApiKey => const String.fromEnvironment(
-        'OPENAI_API_KEY',
-        defaultValue: 'your-api-key-here',
-      );
-
-  @Named('aiBaseUrl')
-  @singleton
-  String get aiBaseUrl => 'https://api.openai.com/v1';
+  getIt.registerSingleton<String>(
+    'https://api.openai.com/v1',
+    instanceName: 'aiBaseUrl',
+  );
 }
